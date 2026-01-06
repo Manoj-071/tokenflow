@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TokenFlow — Student Portal</title>
+
+  <!-- Google-style CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Firebase COMPAT SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+
+<body>
+
+  <div class="container">
+    <h2>TokenFlow</h2>
+    <div class="subtitle">Smart Queue System</div>
+
+    <div class="section">
+      <button id="login">Login with Google</button>
+    </div>
+
+    <div class="section">
+      <select id="service">
+        <option value="canteen">Canteen</option>
+        <option value="office">Office</option>
+        <option value="library">Library</option>
+      </select>
+
+      <div class="actions">
+        <button id="takeToken">Get Token</button>
+        <button id="cancelToken" class="secondary">Cancel</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Your Token</h3>
+      <div id="token">—</div>
+    </div>
+
+    <div class="section">
+      <h3>Queue Status</h3>
+      <div id="queue"></div>
+    </div>
+  </div>
+
+  <!-- Your JS MUST load last -->
+  <script src="app.js"></script>
+
+</body>
+</html>

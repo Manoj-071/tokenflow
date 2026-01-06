@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin — TOKENFLOW</title>
+  <link rel="stylesheet" href="style.css"/>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js"></script>
+</head>
+
+<body>
+  <h2>Admin Dashboard</h2>
+
+  <select id="service">
+    <option value="canteen">Canteen</option>
+    <option value="office">Office</option>
+    <option value="library">Library</option>
+  </select>
+
+  <div id="list"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
