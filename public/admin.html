@@ -1,23 +1,41 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Admin — TOKENFLOW</title>
-  <link rel="stylesheet" href="style.css"/>
+  <meta charset="UTF-8" />
+  <title>TokenFlow — Admin</title>
 
-  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js"></script>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 </head>
 
 <body>
-  <h2>Admin Dashboard</h2>
 
-  <select id="service">
-    <option value="canteen">Canteen</option>
-    <option value="office">Office</option>
-    <option value="library">Library</option>
-  </select>
+  <div class="container">
+    <h2>TokenFlow</h2>
+    <div class="subtitle">Admin Dashboard</div>
 
-  <div id="list"></div>
+    <div class="section">
+      <button id="login" class="primary full">Admin Login</button>
+    </div>
+
+    <div class="section">
+      <label>Select Service</label>
+      <select id="service">
+        <option value="canteen">Canteen</option>
+        <option value="office">Office</option>
+        <option value="library">Library</option>
+      </select>
+    </div>
+
+    <div class="section">
+      <h3>Live Queue</h3>
+      <div id="list" class="queue-list"></div>
+    </div>
+  </div>
 
   <script src="admin.js"></script>
 </body>

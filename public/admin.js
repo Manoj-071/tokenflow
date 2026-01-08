@@ -1,4 +1,6 @@
-// Firebase configuration
+// ===============================
+// Firebase Config
+// ===============================
 const firebaseConfig = {
   apiKey: "AIzaSyBzboungS5cgVVG8kXleilL__FKut8LHCY",
   authDomain: "tokenflow-9509b.firebaseapp.com",
@@ -8,52 +10,78 @@ const firebaseConfig = {
   appId: "1:634273415590:web:b436e1f87d63e13bf18f67"
 };
 
-// Initialize Firebase
 firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
 const db = firebase.firestore();
 
-console.log("Admin Firebase initialized");
+console.log("✅ Admin Firebase initialized");
 
-// Elements
+// ===============================
+// DOM
+// ===============================
+const loginBtn = document.getElementById("login");
 const serviceEl = document.getElementById("service");
 const listEl = document.getElementById("list");
 
-serviceEl.addEventListener("change", loadQueue);
+// ===============================
+// Login
+// ===============================
+loginBtn.onclick = () => {
+  auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+};
 
-// Load queue
+// ===============================
+// Auth Listener
+// ===============================
+auth.onAuthStateChanged(user => {
+  if (user) {
+    loadQueue();
+    serviceEl.onchange = loadQueue;
+  }
+});
+
+// ===============================
+// Load Queue
+// ===============================
 function loadQueue() {
+  const service = serviceEl.value;
+
   db.collection("queues")
-    .doc(serviceEl.value)
+    .doc(service)
     .collection("tokens")
-    .orderBy("createdAt")
+    .orderBy("tokenNumber")
     .onSnapshot(snapshot => {
       let html = "";
+
       snapshot.forEach(doc => {
         const d = doc.data();
+
         html += `
           <p>
-            ${d.name || "Unknown"} — ${d.status}
-            <button onclick="callToken('${doc.id}')">Call</button>
-            <button onclick="skipToken('${doc.id}')">Skip</button>
-            <button onclick="serveToken('${doc.id}')">Serve</button>
-          </p>`;
+            Token ${d.tokenNumber} — ${d.name}
+            <button onclick="callToken('${service}','${doc.id}')">Call</button>
+            <button onclick="serveToken('${service}','${doc.id}')">Serve</button>
+            <button onclick="skipToken('${service}','${doc.id}')">Skip</button>
+          </p>
+        `;
       });
+
       listEl.innerHTML = html;
     });
 }
 
-// Initial load
-loadQueue();
+// ===============================
+// Admin Actions
+// ===============================
+window.callToken = (service, id) =>
+  db.doc(`queues/${service}/tokens/${id}`).update({
+    status: "CALLING",
+    calledAt: firebase.firestore.FieldValue.serverTimestamp()
+  });
 
-// Admin actions
-window.callToken = id =>
-  db.doc(`queues/${serviceEl.value}/tokens/${id}`)
-    .update({ status: "CALLING" });
+window.serveToken = (service, id) =>
+  db.doc(`queues/${service}/tokens/${id}`).delete();
 
-window.skipToken = id =>
-  db.doc(`queues/${serviceEl.value}/tokens/${id}`)
-    .update({ status: "SKIPPED" });
-
-window.serveToken = id =>
-  db.doc(`queues/${serviceEl.value}/tokens/${id}`)
-    .upd
+window.skipToken = (service, id) =>
+  db.doc(`queues/${service}/tokens/${id}`).delete();
